@@ -1,0 +1,154 @@
+.cv-container {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 50px;
+}
+
+.cv-body {
+    width: 100%;
+    max-width: 21cm;
+    height: auto;
+    min-height: 29.7cm;
+    aspect-ratio: 210/297;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+
+
+.cv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Helvetica, sans-serif;
+}
+
+.header-left {
+    width: 60%;
+    padding-bottom: 10px;
+}
+
+.header-name {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-right: 0px;
+    margin-left: 0px;
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
+.header-title {
+    margin-top: 5px;
+    margin-bottom: 0px;
+    margin-right: 0px;
+    margin-left: 0px;
+    font-size: 18px;
+    color: #555555;
+}
+
+.header-right {
+    width: 40%;
+    text-align: right;
+    vertical-align: bottom;
+    padding-bottom: 10px;
+    font-size: 14px;
+}
+
+.contact-item {
+    margin-bottom: 5px;
+}
+
+.desc-cell {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.desc-text {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-right: 0px;
+    margin-left: 0px;
+    line-height: 1.5;
+    text-align: justify;
+    color: #333333;
+}
+
+.section-header-cell {
+    padding-top: 10px;
+}
+
+.section-title {
+    border-bottom-width: 2px;
+    border-bottom-style: solid;
+    border-bottom-color: #333333;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-size: 16px;
+    margin-top: 0px;
+    font-weight: bold;
+}
+
+.item-header-left {
+    vertical-align: top;
+}
+
+.item-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.item-subtitle {
+    color: #555555;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+.item-subtitle-plain {
+    color: #555555;
+    margin-top: 4px;
+}
+
+.item-header-right {
+    text-align: right;
+    vertical-align: top;
+    color: #777777;
+    font-size: 14px;
+}
+
+.item-body-cell {
+    padding-bottom: 20px;
+}
+
+.item-description {
+    line-height: 1.5;
+    color: #444444;
+}
+
+.formation-cell {
+    vertical-align: top;
+    padding-bottom: 5px;
+}
+
+.skills-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.skill-row {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: #eeeeee;
+}
+
+.skill-name {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-weight: bold;
+    width: 30%;
+}
+
+.skill-level {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    color: #555555;
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP-Bootstrap-Testing</title>
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style_pdf.css">
+</head>
+<body>
+    <main class="row m-1 m-lg-5 align-items-start">
+        <h1 class="col-12 text-center mb-5 fw-bold">Générez votre CV</h1>
+        <div class="col-12 col-md-5 col">
+            <form action="export.php" method="post" class="col-12 card p-4 shadow-lg border-0">
+                <p class="text-danger fst-italic text-end">° champ optionnel * champ obligatoire</p>
+                <div class="staticInformations border my-3 p-2">
+                    <h2 class="mb-3">Vos informations</h2>
+                    <!-- présentation -->
+                    <div class="row row-cols-2 row-cols-xl-3">
+                        <div class="mb-3 col">
+                            <label for="name">Nom<span class="text-danger">*</span></label>
+                            <input type="text" name="lastname" id="input-lastname" class="form-control" placeholder="ex: Dupont" autocomplete="off" required>
+                        </div>
+                        <div class="mb-3 col">
+                            <label for="firstName">Prénom<span class="text-danger">*</span></label>
+                            <input type="text" name="firstname" id="input-firstname" class="form-control" placeholder="ex: Jeremy" autocomplete="off" required>
+                        </div>
+                        <div class="mb-3 col-12">
+                            <label for="phone">Téléphone<span class="text-danger">*</span></label>
+                            <input type="tel" name="phone" pattern="[0-9\s]{10,14}" id="input-phone" class="form-control" placeholder="ex: 0712345678" autocomplete="off" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="headline">Titre du CV<span class="text-danger">*</span></label>
+                        <input type="text" name="headline" id="input-headline" class="form-control" placeholder="ex: Agent Commercial" autocomplete="off" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email">Email<span class="text-danger">*</span></label>
+                        <input type="email" name="email" id="input-email" class="form-control" placeholder="ex: JeremyDupont@gmail.com" autocomplete="off" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="desc">Description Personnelle<span class="text-danger">*</span></label>
+                        <textarea name="desc" id="input-desc" class="form-control" rows="5" autocomplete="off" placeholder="ex: Je suis une description de moi-même" required style="resize: none;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Vos expériences -->
+                <div class="row justify-content-between me-1  d-flex align-items-center">
+                    <h2 class="col-9 mb-3">Vos expériences</h2>
+                    <div class="col-3 mb-3 p-0 d-flex gap-3 justify-content-end">
+                        <button id="expButton" class="btn btn-primary fw-bold shadow p-0" style="height: 30px; width: 30px;">+</button>
+                        <button id="expButtonDel" class="btn btn-danger fw-bold shadow p-0" style="height: 30px; width: 30px;">-</button>
+                    </div>
+                </div>
+                <div id="experiences-wrapper" class="">
+                    <!-- On créer une div experience-wrapper pour pouvoir ajouter la nouvelle experience ici -->
+                    <div class="experience-item border my-3 p-2">
+                    <!-- class experience-item pour englober l'item à dupliquer -->
+                    <div class="row row-cols-1 row-cols-xl-2">
+                        <div class="mb-3 col">
+                            <label for="postTitle">Nom du poste<span class="text-danger">*</span></label>
+                            <input type="text" name="experiences[title][]" id="" class="form-control input-postTitle" placeholder="ex: Commercial..." autocomplete="off" required>
+                        </div>
+                        <!-- on définit les name sur experiences[title][] pour faciliter le rendu dynamique à l'exportation en créant un multidimenssional array 'Title => [0 => 'test1'] [1 => 'test2']'-->
+                        <div class="mb-3 col">
+                            <label for="businessName">Nom de l'entreprise<span class="text-danger">*</span></label>
+                            <input type="text" name="experiences[businessName][]" id="" class="form-control input-businessName" placeholder="ex: Renault" autocomplete="off" required>
+                        </div>
+                    </div>
+                        <div class="row row-cols-2">
+                            <div class="mb-3 col">
+                                <label for="startDate">Date de début<span class="text-danger">*</span></label>
+                                <input type="text" name="experiences[startDate][]" id="" class="form-control input-startDate" placeholder="ex: Novembre 2025, 2026" autocomplete="off" required>
+                            </div>
+                            <div class="mb-3 col">
+                                <label for="endDate">Date de fin<span class="text-danger">°</span></label>
+                                <input type="text" name="experiences[endDate][]" id="" class="form-control input-endDate" placeholder="ex: Avril 2027"  autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="missionDesc">Description de l'experience<span class="text-danger">*</span></label>
+                            <input type="text" name="experiences[missionDesc][]" id="" class="form-control input-missionDesc" placeholder="ex: J'ai vendu des voitures et c'était une superbe experience" autocomplete="off" required>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <!-- formation effectuée -->
+                <div class="row justify-content-between me-1 d-flex align-items-center">
+                    <h2 class="col-9 mb-3">Vos formations</h2>
+                    <div class="col-3 mb-3 p-0 d-flex gap-3 justify-content-end">
+                        <button id="formaButton" class="btn btn-primary fw-bold shadow p-0" style="height: 30px; width: 30px;">+</button>
+                        <button id="formaButtonDel" class="btn btn-danger fw-bold shadow p-0" style="height: 30px; width: 30px;">-</button>
+                    </div>
+                </div>
+                <div id="formations-wrapper">
+                    <div class="formations-item border my-3 p-2">
+                        <div class="mb-3">
+                            <label for="formation">Formation<span class="text-danger">*</span></label>
+                            <input type="text" name="formations[formation][]" id="" class="form-control input-formation" placeholder="ex: BTS Commercial" autocomplete="off" required>
+                        </div>
+                        <div class="row row-cols-2 row-cols-xl-3">
+                            <div class="mb-3 col">
+                                <label for="formationStartDate">Date de début<span class="text-danger">*</span></label>
+                                <input type="text" name="formations[formationStartDate][]" id="" class="form-control input-formationStartDate" placeholder="ex: Nomvembre 2026" autocomplete="off" required>
+                            </div>
+                            <div class="mb-3 col">
+                                <label for="formationEndDate">Date de fin<span class="text-danger">°</span></label>
+                                <input type="text" name="formations[formationEndDate][]" id="" class="form-control input-formationEndDate" placeholder="ex: Decembre 2027" autocomplete="off">
+                            </div>
+                            <div class="mb-3 col-12">
+                                <label for="formationPlace">Lieu de formation<span class="text-danger">*</span></label>
+                                <input type="text" name="formations[formationPlace][]" id="" class="form-control input-formationPlace" placeholder="ex: Renault Douai" autocomplete="off" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formationDesc">Description de la formation<span class="text-danger">*</span></label>
+                            <input type="text" name="formations[formationDesc][]" id="" class="form-control input-formationDesc" placeholder="ex: Lors de cette formation j'ai appris..." autocomplete="off" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- compétences -->
+                <div class="row justify-content-between me-1 d-flex align-items-center">
+                    <h2 class="col-9 mb-3">Vos compétences</h2>
+                    <div class="col-3 mb-3 p-0 d-flex gap-3 justify-content-end">
+                        <button id="skillButton" class="btn btn-primary fw-bold shadow p-0" style="height: 30px; width: 30px;">+</button>
+                        <button id="skillsButtonDel" class="btn btn-danger fw-bold shadow p-0" style="height: 30px; width: 30px;">-</button>
+                    </div>
+                </div>
+                <div id="skill-wrapper">
+                    <div class="skill-item border my-3 p-2">
+                        <div class="row row-cols-1 row-cols-xl-2">
+                            <div class="mb-3 col">
+                                <label for="skill">Compétence<span class="text-danger">*</span></label>
+                                <input type="text" name="skills[skill][]" id="" class="form-control input-skill" placeholder="ex: Démarchage" autocomplete="off" required>
+                            </div>                    
+                            <div class="mb-3 col">
+                                <label for="skillLevel">Niveau de compétences<span class="text-danger">*</span></label>
+                                <input type="text" name="skills[skillLevel][]" id="" class="form-control input-skillLevel" placeholder="ex: Maitrise" autocomplete="off" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- confirmation bouton -->
+                <div class="mt-4">
+                    <button type="submit" class="form-control btn btn-outline-primary fw-bold">Générer votre CV</button>
+                </div>
+            </form>
+        </div>
+        <!-- preview -->
+        <div class="col-md-7 col-lg-6 mt-5 sticky-top">
+            <div class="cv-container">
+                <div class="cv-body border p-2 p-md-5 mt-5">                    
+                    <table class="cv-table">
+                        <tr>
+                            <td class="header-left">
+                                <h1 class="header-name">
+                                    <span id="view-lastname">NOM</span> 
+                                    <span id="view-firstname">Prénom</span>
+                                </h1>
+                                <h2 class="header-title">
+                                    <span id="view-headline">Titre du poste</span>
+                                </h2>
+                            </td>
+                            <td class="header-right">
+                                <div class="contact-item">
+                                    <span id="view-email">email@exemple.com</span>
+                                </div>
+                                <div>
+                                    <span id="view-phone">06 12 34 56 78</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="2" class="desc-cell">
+                                <p class="desc-text">
+                                    <span id="view-desc">Description personnelle...</span>
+                                </p>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="2" class="section-header-cell">
+                                <h3 class="section-title">Expérience Professionnelle</h3>
+                            </td>
+                        </tr>
+
+                        <tbody id="preview-experiences-list">
+                            <tr>
+                                <td class="item-header-left">
+                                    <span class="item-title">Nom du poste</span>
+                                    <div class="item-subtitle">
+                                        <span>Nom de l'entreprise</span>
+                                    </div>
+                                </td>
+                                <td class="item-header-right">
+                                    <span>Début</span> – <span>Fin</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="item-body-cell">
+                                    <div class="item-description">
+                                        <span>Description de l'experience</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                        
+                        <tr>
+                            <td colspan="2" class="section-header-cell">
+                                <h3 class="section-title">Formation</h3>
+                            </td>
+                        </tr>
+
+                        <tbody id="preview-formations-list">
+                            <tr>
+                                <td class="formation-cell">
+                                    <span class="item-title" id="view-formation">Formation</span>
+                                    <div class="item-subtitle-plain">
+                                        <span>Lieu de formation</span>
+                                    </div>
+                                </td>
+                                <td class="item-header-right">
+                                    <span>Début</span> – <span>Fin</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="item-body-cell">
+                                    <div class="item-description">
+                                        <span>Description de la formation</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                        <tr>
+                            <td colspan="2" class="section-header-cell">
+                                <h3 class="section-title">Compétences</h3>
+                            </td>
+                        </tr>
+
+                        <tbody id="preview-skill-list">
+                            <tr>
+                                <td colspan="2">
+                                    <table class="skills-table">
+                                        <tr class="skill-row">
+                                            <td class="skill-name">
+                                                <span>Compétence</span>
+                                            </td>
+                                            <td class="skill-level">
+                                                <span>Niveau de compétences</span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="script.js" defer></script>
+<!-- defer pour attendre que l'html soit chargé avant de faire le preview -->
+</body>
+</html>
